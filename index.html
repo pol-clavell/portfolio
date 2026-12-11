@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pol Clavell — Del píxel al pedido</title>
+  <meta name="description" content="Portfolio de Pol Clavell: de maquetar landings con HTML y CSS a desarrollar el ERP Business Central y sus integraciones.">
+  <meta name="theme-color" content="#0a0c0d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#historia">Saltar a la historia</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Globo 3D: fijo detrás del contenido, se mueve con el scroll -->
+  <div class="globe-stage" aria-hidden="true">
+    <div class="globe-stage__inner">
+      <canvas id="globe"></canvas>
+      <div class="globe-labels"></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Pol Clavell, inicio">pol clavell<span class="brand__mark"></span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#historia">Historia</a>
+      <a href="#conexiones">Integraciones</a>
+      <a href="#stack">Stack</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <nav class="rail" aria-label="Secciones"></nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-rail="Inicio">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span>Desarrollador · Web &amp; ERP</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Del píxel</span></span>
+          <span class="line"><span>al pedido</span></span>
+        </h1>
+        <p class="hero__lead">
+          Empecé maquetando landings con HTML y CSS. Hoy desarrollo el ERP de la empresa
+          —Microsoft Dynamics&nbsp;365 Business&nbsp;Central— y las integraciones que lo conectan
+          con la web, el almacén y los transportistas. Esta es la historia del camino.
+        </p>
+        <p class="hero__meta">
+          <span>Ahora · <b>Santa &amp; Cole</b></span>
+          <span>Web · ERP · Integraciones</span>
+        </p>
+      </div>
+      <p class="hero__scroll"><i></i>Desliza para empezar</p>
+    </section>
+
+    <div id="historia">
+      <!-- ============ 01 · ORIGEN ============ -->
+      <section class="chapter" id="c1" data-rail="01 · Maquetación">
+        <div class="chapter__sticky">
+          <div class="chapter__copy">
+            <span class="chapter__num" aria-hidden="true">01</span>
+            <p class="kicker">Capítulo 01 — El origen</p>
+            <h2 class="chapter__title"><span class="line"><span>Maquetar</span></span><span class="line"><span>landings</span></span></h2>
+            <p class="chapter__text reveal-words">Todo empezó con un editor, HTML y CSS. Landings a partir de un diseño, píxel a píxel, que tenían que verse igual en cualquier pantalla. Ahí aprendí lo que no se olvida: el detalle es lo que se nota.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>Sass</li><li>JavaScript</li><li>SVG</li><li>GSAP</li></ul>
+          </div>
+          <div class="chapter__visual" data-visual="mock">
+            <div class="card">
+              <div class="card__bar"><i></i><i></i><i></i><span>landing.html</span></div>
+              <div class="mock__body">
+                <div class="mk mk--nav"></div>
+                <div class="mk mk--hero"><b></b><b></b><b></b></div>
+                <div class="mk-row"><div class="mk mk--card"></div><div class="mk mk--card"></div><div class="mk mk--card"></div></div>
+                <div class="mk mk--foot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · DATOS ============ -->
+      <section class="chapter" id="c2" data-rail="02 · Datos">
+        <div class="chapter__sticky">
+          <div class="chapter__copy">
+            <span class="chapter__num" aria-hidden="true">02</span>
+            <p class="kicker">Capítulo 02 — Los datos</p>
+            <h2 class="chapter__title"><span class="line"><span>PHP y datos</span></span><span class="line"><span>de verdad</span></span></h2>
+            <p class="chapter__text reveal-words">La web dejó de ser solo fachada. Con PHP y MySQL llegó el catálogo: un PIM con productos, tarifas, distribuidores, importaciones y exportaciones, y un DAM para las imágenes de producto. Un dato bien modelado sostiene todo lo demás.</p>
+            <ul class="chips"><li>PHP</li><li>MySQL</li><li>REST</li><li>JSON</li><li>XML</li><li>Cron</li></ul>
+          </div>
+          <div class="chapter__visual" data-visual="term">
+            <div class="card">
+              <div class="card__bar"><i></i><i></i><i></i><span>pim · mysql</span></div>
+              <p class="term__cmd"><span class="p">mysql&gt;</span> <span class="typed">SELECT * FROM productos;</span></p>
+              <table class="term__table">
+                <thead><tr><th>sku</th><th>producto</th><th>idiomas</th></tr></thead>
+                <tbody>
+                  <tr><td>LMP-0142</td><td>Lámpara de pie</td><td>es · en · fr</td></tr>
+                  <tr><td>BNC-0310</td><td>Banco urbano</td><td>es · en · de</td></tr>
+                  <tr><td>APL-0077</td><td>Aplique de pared</td><td>es · en · it</td></tr>
+                  <tr><td>MSA-0205</td><td>Mesa auxiliar</td><td>es · en · fr</td></tr>
+                  <tr><td>PPL-0019</td><td>Papelera</td><td>es · en · nl</td></tr>
+                </tbody>
+              </table>
+              <p class="term__foot">5 rows in set (0.01 sec)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · WEB ============ -->
+      <section class="chapter" id="c3" data-rail="03 · Web">
+        <div class="chapter__sticky">
+          <div class="chapter__copy">
+            <span class="chapter__num" aria-hidden="true">03</span>
+            <p class="kicker">Capítulo 03 — La web</p>
+            <h2 class="chapter__title"><span class="line"><span>WordPress</span></span><span class="line"><span>a medida</span></span></h2>
+            <p class="chapter__text reveal-words">Un tema propio hecho de bloques Gutenberg y ACF, tienda con WooCommerce, varios idiomas con WPML, caché con Redis y búsqueda con Typesense. Contenido sincronizado entre sitios y alimentado directamente desde el PIM.</p>
+            <ul class="chips"><li>WordPress</li><li>Gutenberg</li><li>React</li><li>ACF</li><li>WooCommerce</li><li>WPML</li><li>Redis</li><li>Typesense</li></ul>
+          </div>
+          <div class="chapter__visual" data-visual="blocks">
+            <div class="card">
+              <div class="card__bar"><i></i><i></i><i></i><span>editor · gutenberg</span></div>
+              <div class="blocks__list">
+                <div class="blk"><i></i>acf/hero<em>ACF</em></div>
+                <div class="blk blk--active"><i></i>acf/ficha-producto<em>PIM</em></div>
+                <div class="blk"><i></i>acf/galeria<em>DAM</em></div>
+                <div class="blk"><i></i>woocommerce/cart<em>Woo</em></div>
+                <div class="blk"><i></i>core/search<em>Typesense</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · HERRAMIENTAS ============ -->
+      <section class="chapter" id="c4" data-rail="04 · Sistema">
+        <div class="chapter__sticky">
+          <div class="chapter__copy">
+            <span class="chapter__num" aria-hidden="true">04</span>
+            <p class="kicker">Capítulo 04 — Las herramientas</p>
+            <h2 class="chapter__title"><span class="line"><span>Construir</span></span><span class="line"><span>el sistema</span></span></h2>
+            <p class="chapter__text reveal-words">Para ir rápido sin romper nada hacen falta buenas herramientas: un entorno local en Docker con ocho servicios, design tokens que viajan de Figma a Tailwind, servidores MCP en Python para trabajar con IA sobre el código y su memoria, y despliegues con GitHub Actions.</p>
+            <ul class="chips"><li>Docker</li><li>nginx</li><li>Figma</li><li>Tailwind</li><li>Node.js</li><li>Python</li><li>MCP</li><li>GitHub Actions</li></ul>
+          </div>
+          <div class="chapter__visual" data-visual="dock">
+            <div class="card">
+              <div class="card__bar"><i></i><i></i><i></i><span>docker compose ps</span></div>
+              <ul class="dock__grid">
+                <li><i></i>database<em>mysql</em></li>
+                <li><i></i>proxy<em>nginx</em></li>
+                <li><i></i>pim<em>php-fpm</em></li>
+                <li><i></i>dam<em>php-fpm</em></li>
+                <li><i></i>web<em>wordpress</em></li>
+                <li><i></i>pos<em>php-fpm</em></li>
+                <li><i></i>gi<em>php-fpm</em></li>
+                <li><i></i>typesense<em>search</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · ERP ============ -->
+      <section class="chapter" id="c5" data-rail="05 · ERP">
+        <div class="chapter__sticky">
+          <div class="chapter__copy">
+            <span class="chapter__num" aria-hidden="true">05</span>
+            <p class="kicker">Capítulo 05 — El ERP</p>
+            <h2 class="chapter__title"><span class="line"><span>Business</span></span><span class="line"><span>Central</span></span></h2>
+            <p class="chapter__text reveal-words">Hoy el núcleo es el ERP. Desarrollo en AL las extensiones de Business Central: almacén, expediciones, informes, previsión de ventas, condiciones comerciales, comisiones. Se publican solas en orden de dependencias. Y en el almacén, una app Android para las pistolas.</p>
+            <ul class="chips"><li>AL</li><li>Business Central</li><li>OData</li><li>SOAP</li><li>PowerShell</li><li>Entra ID</li><li>Android</li></ul>
+          </div>
+          <div class="chapter__visual" data-visual="al">
+            <div class="card">
+              <div class="card__bar"><i></i><i></i><i></i><span>app.json · AL</span></div>
+              <div class="stats">
+                <div class="stat"><b data-count="30">30</b><span>extensiones</span></div>
+                <div class="stat"><b data-count="1200" data-prefix="+">+1.200</b><span>objetos AL</span></div>
+                <div class="stat"><b data-count="4">4</b><span>empresas</span></div>
+              </div>
+              <div class="code"><span><span class="k">codeunit</span> 50950 <span class="s">"ITSC Transportista"</span></span><span>{</span><span>  <span class="k">procedure</span> Enviar(Envio: Code[20])</span><span>  <span class="k">begin</span></span><span>    Etiquetas.Generar(Envio); <span class="c">// API</span></span><span>  <span class="k">end</span>;</span><span>}</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 06 · INTEGRACIONES ============ -->
+    <section class="links" id="conexiones" data-rail="06 · Integraciones">
+      <div class="links__sticky">
+        <div class="links__head">
+          <div>
+            <p class="kicker">Capítulo 06 — Todo conectado</p>
+            <h2 class="section-title"><span class="line"><span>Un ERP vale lo que</span></span><span class="line"><span>valen sus conexiones</span></span></h2>
+          </div>
+          <p class="links__sub">Pedidos que entran desde la web, producto que llega del PIM, envíos que salen hacia los transportistas. Cada línea es una integración que desarrollo o mantengo.</p>
+        </div>
+        <svg class="links__svg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Business Central en el centro, conectado con la web, el PIM, la app del almacén, SlimStock, GLS, MBE, Rhenus, Continia, la banca, Forms y BI, y agentes de IA."></svg>
+        <p class="links__foot">REST · OData · SOAP · ficheros · colas de proyectos</p>
+      </div>
+    </section>
+
+    <!-- ============ MARQUESINA ============ -->
+    <section class="marquee" aria-label="Recorrido de tecnologías">
+      <div class="marquee__sticky">
+        <h2 class="marquee__text">
+          <span>HTML</span><i>→</i><span class="o">CSS</span><i>→</i><span>PHP</span><i>→</i><span class="o">MySQL</span><i>→</i><span>WordPress</span><i>→</i><span class="o">Docker</span><i>→</i><span>Python</span><i>→</i><span class="o">AL</span><i>→</i><span class="a">Business Central</span>
+        </h2>
+        <p class="marquee__cap">El mismo oficio, cada vez más abajo en la pila.</p>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="stack" id="stack" data-rail="Stack">
+      <div>
+        <p class="kicker">Stack</p>
+        <h2 class="section-title"><span class="line"><span>Todo lo que he ido</span></span><span class="line"><span>sumando, en un globo</span></span></h2>
+      </div>
+      <div class="stack__cols">
+        <div><h3>Front</h3><ul><li>HTML · CSS · Sass</li><li>JavaScript</li><li>React (Gutenberg)</li><li>Tailwind</li><li>GSAP</li></ul></div>
+        <div><h3>Back &amp; datos</h3><ul><li>PHP</li><li>Python</li><li>Node.js</li><li>MySQL</li><li>Redis · Typesense</li></ul></div>
+        <div><h3>CMS &amp; tienda</h3><ul><li>WordPress</li><li>Gutenberg + ACF</li><li>WooCommerce</li><li>WPML</li></ul></div>
+        <div><h3>ERP</h3><ul><li>Business Central</li><li>AL</li><li>OData · REST · SOAP</li><li>PowerShell</li></ul></div>
+        <div><h3>Infra &amp; flujo</h3><ul><li>Docker · nginx</li><li>Git · GitHub Actions</li><li>Figma</li><li>MCP · IA</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <!-- PENDIENTE: sustituir el email y los enlaces de LinkedIn y GitHub por los tuyos -->
+    <section class="contact" id="contacto" data-rail="Contacto">
+      <p class="kicker">Contacto</p>
+      <h2 class="contact__title"><span class="line"><span><a href="mailto:hola@tudominio.com">¿Hablamos?</a></span></span></h2>
+      <p class="contact__text">Si tienes una web que construir, un ERP que domar o dos sistemas que no se hablan, escríbeme.</p>
+      <ul class="contact__links">
+        <li><a href="mailto:hola@tudominio.com">hola@tudominio.com</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Pol Clavell</span>
+    <span>Hecho a mano con HTML, CSS, Three.js y GSAP. Como al principio.</span>
+  </footer>
+
+  <script type="module">
+    /* =====================================================================
+       Datos
+       ===================================================================== */
+    const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isNarrow = () => innerWidth < 900;
+
+    // Cada capítulo tiene su región en el globo: al llegar a él, el globo gira hasta mostrarla.
+    const CHAPTERS = [
+      { dir: [0.0, 0.86, 0.5],    techs: ['HTML', 'CSS', 'Sass', 'JavaScript', 'SVG', 'GSAP'] },
+      { dir: [0.95, 0.1, -0.3],   techs: ['PHP', 'MySQL', 'REST', 'JSON', 'XML', 'Cron'] },
+      { dir: [-0.9, 0.18, -0.38], techs: ['WordPress', 'Gutenberg', 'React', 'ACF', 'WooCommerce', 'WPML', 'Redis', 'Typesense'] },
+      { dir: [0.35, -0.75, 0.56], techs: ['Docker', 'nginx', 'Figma', 'Tailwind', 'Node.js', 'Python', 'MCP', 'GitHub Actions'] },
+      { dir: [-0.3, -0.36, -0.88], techs: ['AL', 'Business Central', 'OData', 'SOAP', 'PowerShell', 'Entra ID', 'Android'] },
+    ];
+
+    const LINKS = [
+      { name: 'Web',        sub: 'WooCommerce · pedidos', dir: 'in'  },
+      { name: 'PIM',        sub: 'producto y tarifas',    dir: 'in'  },
+      { name: 'App RF',     sub: 'almacén · Android',     dir: 'both'},
+      { name: 'SlimStock',  sub: 'previsión de stock',    dir: 'out' },
+      { name: 'GLS',        sub: 'envíos',                dir: 'out' },
+      { name: 'MBE',        sub: 'envíos',                dir: 'out' },
+      { name: 'Rhenus',     sub: 'transporte',            dir: 'out' },
+      { name: 'Banca',      sub: 'pagarés N68',           dir: 'out' },
+      { name: 'Continia',   sub: 'documentos',            dir: 'in'  },
+      { name: 'Forms · BI', sub: 'mejora continua',       dir: 'both'},
+      { name: 'Agentes IA', sub: 'MCP · solo lectura',    dir: 'out' },
+    ];
+
+    /* =====================================================================
+       Globo (Three.js). Se carga aparte: si falla el CDN, la página sigue.
+       ===================================================================== */
+    const globe = { focus() {}, kick() {}, _mode: 'free' };
+
+    async function createGlobe() {
+      const THREE = await import('three');
+      const inner = document.querySelector('.globe-stage__inner');
+      const stage = document.querySelector('.globe-stage');
+      const canvas = inner.querySelector('#globe');
+      const labelsEl = inner.querySelector('.globe-labels');
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x0a0c0d, 2.6, 5);
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const ACCENT = new THREE.Color('#5ce1dc');
+      const SOFT = new THREE.Color('#9fe9e6');
+      const DIM = new THREE.Color('#2b5554');
+
+      // Textura de punto redondo con halo
+      const dotTex = (() => {
+        const c = document.createElement('canvas'); c.width = c.height = 64;
+        const g = c.getContext('2d');
+        const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grd.addColorStop(0, 'rgba(255,255,255,1)');
+        grd.addColorStop(0.35, 'rgba(255,255,255,0.9)');
+        grd.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+        grd.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      })();
+
+      // Nube de puntos: esfera de Fibonacci con ruido para que parezca orgánica
+      const N = isNarrow() ? 620 : 1050;
+      const pts = [];
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const th = golden * i;
+        const v = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
+        v.x += (Math.random() - 0.5) * 0.09;
+        v.y += (Math.random() - 0.5) * 0.09;
+        v.z += (Math.random() - 0.5) * 0.09;
+        v.normalize().multiplyScalar(1 + (Math.random() - 0.5) * 0.025);
+        pts.push(v);
+      }
+
+      // Tecnologías agrupadas por capítulo alrededor de su dirección
+      const Z = new THREE.Vector3(0, 0, 1);
+      const techs = [];
+      CHAPTERS.forEach((ch, ci) => {
+        const c = new THREE.Vector3(...ch.dir).normalize();
+        const ref = Math.abs(c.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+        const t1 = new THREE.Vector3().crossVectors(c, ref).normalize();
+        const t2 = new THREE.Vector3().crossVectors(c, t1);
+        ch.center = c;
+        ch.quat = new THREE.Quaternion().setFromUnitVectors(c, Z);
+        const n = ch.techs.length;
+        ch.techs.forEach((name, i) => {
+          const a = (i / n) * Math.PI * 2 + ci * 0.7;
+          const rad = i % 2 ? 0.52 : 0.3;
+          const p = c.clone().addScaledVector(t1, Math.cos(a) * rad).addScaledVector(t2, Math.sin(a) * rad).normalize();
+          techs.push({ name, ch: ci, pos: p, alpha: 0 });
+        });
+      });
+
+      // Red: cada punto se une a sus vecinos más cercanos
+      const all = pts.concat(techs.map(t => t.pos));
+      const seen = new Set();
+      const seg = [];
+      for (let i = 0; i < all.length; i++) {
+        const k = i >= N ? 5 : 3;
+        const best = [];
+        for (let j = 0; j < all.length; j++) {
+          if (i === j) continue;
+          const d = all[i].distanceToSquared(all[j]);
+          if (best.length < k) { best.push([d, j]); best.sort((a, b) => a[0] - b[0]); }
+          else if (d < best[k - 1][0]) { best[k - 1] = [d, j]; best.sort((a, b) => a[0] - b[0]); }
+        }
+        for (const [, j] of best) {
+          const key = i < j ? i * 4096 + j : j * 4096 + i;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          seg.push(all[i].x, all[i].y, all[i].z, all[j].x, all[j].y, all[j].z);
+        }
+      }
+
+      const lineGeo = new THREE.BufferGeometry();
+      lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+      const lineMat = new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.26, depthWrite: false });
+      group.add(new THREE.LineSegments(lineGeo, lineMat));
+
+      const ptGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const ptMat = new THREE.PointsMaterial({
+        size: 0.032, map: dotTex, color: ACCENT, transparent: true,
+        depthWrite: false, sizeAttenuation: true, blending: THREE.AdditiveBlending,
+      });
+      group.add(new THREE.Points(ptGeo, ptMat));
+
+      // Nodos de tecnología: más grandes, con color por vértice para resaltar el capítulo activo
+      const nodeGeo = new THREE.BufferGeometry().setFromPoints(techs.map(t => t.pos));
+      const nodeColors = new Float32Array(techs.length * 3);
+      nodeGeo.setAttribute('color', new THREE.BufferAttribute(nodeColors, 3));
+      const nodeMat = new THREE.PointsMaterial({
+        size: 0.085, map: dotTex, vertexColors: true, transparent: true,
+        depthWrite: false, sizeAttenuation: true, blending: THREE.AdditiveBlending,
+      });
+      group.add(new THREE.Points(nodeGeo, nodeMat));
+
+      // Halo suave detrás de la esfera
+      const haloTex = (() => {
+        const c = document.createElement('canvas'); c.width = c.height = 256;
+        const g = c.getContext('2d');
+        const grd = g.createRadialGradient(128, 128, 40, 128, 128, 128);
+        grd.addColorStop(0, 'rgba(92,225,220,0.16)');
+        grd.addColorStop(0.55, 'rgba(92,225,220,0.05)');
+        grd.addColorStop(1, 'rgba(92,225,220,0)');
+        g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      })();
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, transparent: true, depthWrite: false, fog: false }));
+      halo.scale.setScalar(3.6);
+      halo.position.z = -0.4;
+      scene.add(halo);
+
+      // Etiquetas HTML proyectadas desde 3D
+      techs.forEach(t => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.textContent = t.name;
+        labelsEl.appendChild(el);
+        t.el = el;
+      });
+
+      // Estado
+      let mode = 'free';
+      let focusCh = -1;
+      let targetQ = null;
+      let spin = 0;
+      const baseQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.35, -0.5, 0));
+      const qStep = new THREE.Quaternion();
+      const qWob = new THREE.Quaternion();
+      const eul = new THREE.Euler();
+      const UP = new THREE.Vector3(0, 1, 0);
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+      addEventListener('pointermove', e => {
+        mouse.tx = e.clientX / innerWidth - 0.5;
+        mouse.ty = e.clientY / innerHeight - 0.5;
+      }, { passive: true });
+
+      function paintNodes() {
+        techs.forEach((t, i) => {
+          const on = mode === 'all' || (mode === 'focus' && t.ch === focusCh);
+          const col = on ? ACCENT : mode === 'free' ? SOFT : DIM;
+          nodeColors[i * 3] = col.r; nodeColors[i * 3 + 1] = col.g; nodeColors[i * 3 + 2] = col.b;
+          t.el.classList.toggle('is-on', mode === 'focus' && t.ch === focusCh);
+        });
+        nodeGeo.attributes.color.needsUpdate = true;
+      }
+      paintNodes();
+
+      globe.focus = m => {
+        const next = typeof m === 'number' ? 'focus' : m;
+        if (next === mode && (next !== 'focus' || m === focusCh)) return;
+        mode = next;
+        focusCh = typeof m === 'number' ? m : -1;
+        targetQ = mode === 'focus' ? CHAPTERS[m].quat : null;
+        lineMat.opacity = mode === 'focus' ? 0.18 : 0.26;
+        paintNodes();
+      };
+      globe.kick = v => { spin = Math.max(-1.2, Math.min(1.2, spin + v)); };
+      globe.focus(globe._mode);
+
+      let W = 1, H = 1;
+      function resize() {
+        W = innerWidth; H = innerHeight;
+        renderer.setSize(W, H, false);
+        camera.aspect = W / H;
+        const fit = 2 / (isNarrow() ? 0.9 : 0.8);               // diámetro de la esfera respecto al lado corto
+        const visH = camera.aspect >= 1 ? fit : fit / camera.aspect;
+        camera.position.z = visH / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        scene.fog.near = camera.position.z - 0.9;
+        scene.fog.far = camera.position.z + 1.4;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      addEventListener('resize', resize);
+
+      const v = new THREE.Vector3();
+      let t = 0, last = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        t += dt;
+
+        // Si el escenario está invisible, no pintamos (ahorra GPU)
+        const stageAlpha = +getComputedStyle(stage).opacity;
+        if (stageAlpha < 0.01) { requestAnimationFrame(frame); return; }
+
+        const ease = 1 - Math.exp(-dt * 3);
+        mouse.x += (mouse.tx - mouse.x) * ease;
+        mouse.y += (mouse.ty - mouse.y) * ease;
+
+        if (targetQ) {
+          baseQ.slerp(targetQ, 1 - Math.exp(-dt * 2.2));
+        } else {
+          qStep.setFromAxisAngle(UP, dt * ((REDUCE ? 0.02 : 0.085) + spin));
+          baseQ.premultiply(qStep);
+        }
+        spin *= Math.exp(-dt * 1.8);
+
+        // Flotación: varias senoidales desfasadas para que no se note el patrón
+        const w = REDUCE ? 0 : 1;
+        eul.set(
+          (Math.sin(t * 0.21) * 0.11 + Math.sin(t * 0.067 + 1.3) * 0.07) * w + mouse.y * 0.3,
+          Math.sin(t * 0.13 + 0.5) * 0.09 * w + mouse.x * 0.4,
+          Math.sin(t * 0.17 + 2.0) * 0.05 * w
+        );
+        qWob.setFromEuler(eul);
+        group.quaternion.copy(baseQ).premultiply(qWob);
+        group.position.y = Math.sin(t * 0.5) * 0.025 * w;
+
+        renderer.render(scene, camera);
+
+        // Etiquetas
+        const k = 1 - Math.exp(-dt * 5);
+        for (const tc of techs) {
+          v.copy(tc.pos).multiplyScalar(1.05).applyQuaternion(group.quaternion).add(group.position);
+          const front = THREE.MathUtils.smoothstep(v.z, -0.1, 0.65);
+          let target;
+          if (mode === 'free') target = 0.7 * front;
+          else if (mode === 'all') target = front;
+          else target = (tc.ch === focusCh ? 1 : 0.12) * front;
+          tc.alpha += (target - tc.alpha) * k;
+          v.project(camera);
+          const x = (v.x * 0.5 + 0.5) * W;
+          const y = (-v.y * 0.5 + 0.5) * H;
+          const s = 0.8 + 0.3 * front;
+          tc.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${s.toFixed(3)})`;
+          tc.el.style.opacity = tc.alpha.toFixed(3);
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    createGlobe().catch(err => console.warn('Globo no disponible:', err));
+
+    /* =====================================================================
+       Integraciones: diagrama SVG generado
+       ===================================================================== */
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs = {}, parent) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, val] of Object.entries(attrs)) el.setAttribute(k, val);
+      if (parent) parent.appendChild(el);
+      return el;
+    };
+
+    function buildLinks() {
+      const svg = document.querySelector('.links__svg');
+      // En pantallas estrechas el diagrama se dibuja en vertical para que las etiquetas se lean
+      const narrow = isNarrow();
+      if (narrow) svg.setAttribute('viewBox', '0 0 800 1000');
+      const C = narrow ? { x: 400, y: 500 } : { x: 600, y: 330 };
+      const RX = narrow ? 230 : 470, RY = narrow ? 400 : 250;
+      const gLines = svgEl('g', {}, svg);
+      const gPk = svgEl('g', {}, svg);
+      const gNodes = svgEl('g', {}, svg);
+      const paths = [], nodes = [], packets = [];
+
+      LINKS.forEach((nd, i) => {
+        const a = -Math.PI / 2 + (i / LINKS.length) * Math.PI * 2 + 0.12;
+        const x = C.x + Math.cos(a) * RX;
+        const y = C.y + Math.sin(a) * RY;
+        const dx = x - C.x, dy = y - C.y, len = Math.hypot(dx, dy);
+        const bend = (i % 2 ? 1 : -1) * 0.16 * len;
+        const cx = (C.x + x) / 2 - (dy / len) * bend;
+        const cy = (C.y + y) / 2 + (dx / len) * bend;
+        const p = svgEl('path', { class: 'ln', d: `M${C.x} ${C.y} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}` }, gLines);
+        p._len = p.getTotalLength();
+        paths.push(p);
+
+        const g = svgEl('g', { class: 'node' }, gNodes);
+        svgEl('circle', { class: 'ring', cx: x, cy: y, r: 11 }, g);
+        svgEl('circle', { class: 'core', cx: x, cy: y, r: 4 }, g);
+        const left = x < C.x - 60, right = x > C.x + 60;
+        const anchor = left ? 'end' : right ? 'start' : 'middle';
+        const tx = left ? x - 20 : right ? x + 20 : x;
+        const ty = !left && !right ? (y < C.y ? y - 34 : y + 34) : y - 2;
+        svgEl('text', { class: 'lbl', x: tx, y: ty, 'text-anchor': anchor }, g).textContent = nd.name;
+        svgEl('text', { class: 'sub', x: tx, y: ty + 18, 'text-anchor': anchor }, g).textContent = nd.sub;
+        nodes.push(g);
+
+        const count = nd.dir === 'both' ? 2 : 1;
+        for (let k = 0; k < count; k++) {
+          const pk = svgEl('circle', { class: 'pk', r: 3, opacity: 0 }, gPk);
+          const reverse = nd.dir === 'in' || (nd.dir === 'both' && k === 1);
+          packets.push({ el: pk, path: p, reverse, offset: Math.random(), speed: 0.18 + Math.random() * 0.12 });
+        }
+      });
+
+      const hub = svgEl('g', { class: 'hub' }, gNodes);
+      svgEl('circle', { class: 'hub__orbit spin-slow', cx: C.x, cy: C.y, r: 92 }, hub);
+      svgEl('circle', { class: 'hub__disc', cx: C.x, cy: C.y, r: 70 }, hub);
+      svgEl('text', { class: 'hub__tag', x: C.x, y: C.y - 30, 'text-anchor': 'middle' }, hub).textContent = 'ERP';
+      svgEl('text', { class: 'hub__name', x: C.x, y: C.y + 2, 'text-anchor': 'middle' }, hub).textContent = 'Business';
+      svgEl('text', { class: 'hub__name', x: C.x, y: C.y + 32, 'text-anchor': 'middle' }, hub).textContent = 'Central';
+
+      return { paths, nodes, hub, packets };
+    }
+
+    /* =====================================================================
+       Scroll y animaciones (GSAP + ScrollTrigger + Lenis)
+       ===================================================================== */
+    const links = buildLinks();
+
+    // Raíl lateral generado a partir de las secciones
+    const railSections = [...document.querySelectorAll('[data-rail]')];
+    const rail = document.querySelector('.rail');
+    const railBtns = railSections.map(sec => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', sec.dataset.rail);
+      b.innerHTML = `<span>${sec.dataset.rail}</span>`;
+      rail.appendChild(b);
+      return b;
+    });
+
+    // Destino de scroll: en los capítulos, un poco dentro para que el contenido ya esté a la vista
+    const scrollTargetFor = sec => {
+      const top = sec.getBoundingClientRect().top + scrollY;
+      if (sec.classList.contains('chapter')) return top + sec.offsetHeight * 0.3;
+      if (sec.classList.contains('links')) return top + sec.offsetHeight * 0.45;
+      return top;
+    };
+
+    if (!window.gsap || !window.ScrollTrigger) {
+      // Sin GSAP la página es legible: todo el contenido está en su estado final
+      console.warn('GSAP no disponible: página sin animaciones de scroll');
+      document.querySelectorAll('.chapter, .links, .marquee').forEach(s => (s.style.height = 'auto'));
+      document.querySelectorAll('.chapter__sticky, .links__sticky, .marquee__sticky').forEach(s => { s.style.position = 'relative'; s.style.height = 'auto'; s.style.minHeight = '100svh'; });
+    } else {
+      gsap.registerPlugin(ScrollTrigger);
+
+      let lenis = null;
+      if (!REDUCE && window.Lenis) {
+        lenis = new Lenis({ lerp: 0.085 });
+        lenis.on('scroll', e => {
+          ScrollTrigger.update();
+          globe.kick(e.velocity * 0.0016);
+        });
+        gsap.ticker.add(time => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      const goTo = y => (lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' }));
+      railBtns.forEach((b, i) => b.addEventListener('click', () => goTo(scrollTargetFor(railSections[i]))));
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const target = document.querySelector(a.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          const sec = target.matches('[data-rail]') ? target : target.querySelector('[data-rail]') || target;
+          goTo(scrollTargetFor(sec));
+        });
+      });
+
+      // Raíl activo + modo del globo por sección
+      railSections.forEach((sec, i) => {
+        ScrollTrigger.create({
+          trigger: sec, start: 'top 55%', end: 'bottom 45%',
+          onToggle: self => self.isActive && railBtns.forEach((b, j) => b.classList.toggle('is-active', i === j)),
+        });
+      });
+      const setMode = m => { globe._mode = m; globe.focus(m); };
+      const modeFor = (trigger, m) => ScrollTrigger.create({ trigger, start: 'top 55%', end: 'bottom 45%', onToggle: s => s.isActive && setMode(m) });
+      modeFor('.hero', 'free');
+      document.querySelectorAll('.chapter').forEach((sec, i) => modeFor(sec, i));
+      modeFor('.links', 'free');
+      modeFor('.marquee', 'free');
+      modeFor('.stack', 'all');
+      modeFor('.contact', 'free');
+
+      // Barra de progreso
+      gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+      // Escenario del globo: posición/escala/opacidad según la sección
+      const mm = gsap.matchMedia();
+      mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, ctx => {
+        const { desk } = ctx.conditions;
+        const P = desk ? {
+          hero:   { xPercent: 22, scale: 1,    opacity: 1 },
+          story:  { xPercent: 23, scale: 0.86, opacity: 1 },
+          hidden: { xPercent: 23, scale: 0.7,  opacity: 0 },
+          stack:  { xPercent: 0,  scale: 0.8,  opacity: 1 },
+          end:    { xPercent: 22, scale: 0.8,  opacity: 0.22 },
+        } : {
+          hero:   { xPercent: 0, scale: 1,    opacity: 0.5 },
+          story:  { xPercent: 0, scale: 1,    opacity: 0.2 },
+          hidden: { xPercent: 0, scale: 0.8,  opacity: 0 },
+          stack:  { xPercent: 0, scale: 0.95, opacity: 0.85 },
+          end:    { xPercent: 0, scale: 0.8,  opacity: 0.15 },
+        };
+        const st = '.globe-stage';
+        gsap.set(st, P.hero);
+        const seg = (trigger, start, end, from, to) =>
+          gsap.fromTo(st, from, { ...to, ease: 'none', immediateRender: false, scrollTrigger: { trigger, start, end, scrub: true } });
+        seg('#c1', 'top bottom', 'top top', P.hero, P.story);
+        seg('#conexiones', 'top bottom', 'top 35%', P.story, P.hidden);
+        seg('#stack', 'top bottom', 'top top', P.hidden, P.stack);
+        seg('#contacto', 'top bottom', 'top 25%', P.stack, P.end);
+      });
+
+      if (REDUCE) {
+        // Sin movimiento: solo los estados finales. Lo que necesita JS se deja visible.
+        links.paths.forEach(p => p.setAttribute('stroke-dasharray', 'none'));
+      } else {
+        /* ---- Intro del hero ---- */
+        gsap.timeline({ defaults: { ease: 'expo.out' } })
+          .from('.hero__title .line > span', { yPercent: 115, duration: 1.5, stagger: 0.12 }, 0.15)
+          .from('.hero .eyebrow, .hero__lead, .hero__meta, .hero__scroll', { y: 24, opacity: 0, duration: 1.3, stagger: 0.08 }, 0.45)
+          .from('.nav, .rail', { opacity: 0, duration: 1.2 }, 0.6)
+          .fromTo('.globe-stage__inner', { scale: 0.55, opacity: 0, rotate: -10 }, { scale: 1, opacity: 1, rotate: 0, duration: 2.6 }, 0);
+
+        gsap.to('.hero__copy, .hero__scroll', {
+          y: -120, opacity: 0, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+
+        /* ---- Capítulos ---- */
+        const splitWords = el => {
+          const text = el.textContent.trim().replace(/\s+/g, ' ');
+          el.textContent = '';
+          return text.split(' ').map((w, i) => {
+            if (i) el.append(' ');
+            const s = document.createElement('span');
+            s.className = 'w';
+            s.textContent = w;
+            el.append(s);
+            return s;
+          });
+        };
+        const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+        const VISUALS = {
+          mock(tl, el, at) {
+            tl.from(el.querySelectorAll('.mk'), {
+              x: () => gsap.utils.random(-160, 160), y: () => gsap.utils.random(-110, 110),
+              rotation: () => gsap.utils.random(-28, 28), scale: 0.6, opacity: 0,
+              duration: 2.4, stagger: 0.14, ease: 'power3.out',
+            }, at)
+              .from(el.querySelectorAll('.mk--hero b'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, stagger: 0.18 }, at + 2);
+          },
+          term(tl, el, at) {
+            const typed = el.querySelector('.typed');
+            const chars = typed.textContent.length;
+            tl.fromTo(typed, { width: 0 }, { width: () => typed.scrollWidth, duration: 1.6, ease: `steps(${chars})` }, at)
+              .from(el.querySelectorAll('tbody tr'), { opacity: 0, x: -14, duration: 0.4, stagger: 0.22 }, at + 1.7)
+              .from(el.querySelector('.term__foot'), { opacity: 0, duration: 0.4 }, at + 2.9);
+          },
+          blocks(tl, el, at) {
+            tl.from(el.querySelectorAll('.blk'), { x: 50, opacity: 0, duration: 0.7, stagger: 0.3, ease: 'power2.out' }, at);
+          },
+          dock(tl, el, at) {
+            tl.fromTo(el.querySelectorAll('li'), { '--on': 0 }, { '--on': 1, duration: 0.25, stagger: 0.3 }, at)
+              .from(el.querySelectorAll('li'), { opacity: 0.35, duration: 0.25, stagger: 0.3 }, at);
+          },
+          al(tl, el, at) {
+            el.querySelectorAll('[data-count]').forEach((b, i) => {
+              const end = +b.dataset.count, pre = b.dataset.prefix || '';
+              const o = { v: 0 };
+              b.textContent = pre + '0';
+              tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => (b.textContent = pre + fmt(Math.round(o.v))) }, at + i * 0.2);
+            });
+            tl.from(el.querySelectorAll('.code > span'), { opacity: 0, x: -10, duration: 0.3, stagger: 0.14 }, at + 0.6);
+          },
+        };
+
+        document.querySelectorAll('.chapter').forEach(sec => {
+          const words = splitWords(sec.querySelector('.reveal-words'));
+          const copy = sec.querySelector('.chapter__copy');
+          const visual = sec.querySelector('.chapter__visual');
+
+          const tl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.7 },
+          });
+
+          tl.from(sec.querySelector('.chapter__num'), { yPercent: 35, opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
+            .from(sec.querySelector('.kicker'), { y: 18, opacity: 0, duration: 0.8 }, 0.2)
+            .from(sec.querySelectorAll('.chapter__title .line > span'), { yPercent: 115, duration: 1.2, stagger: 0.2, ease: 'power3.out' }, 0.3)
+            .fromTo(words, { opacity: 0.1 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 1.1)
+            .from(sec.querySelectorAll('.chips li'), { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, 2.6)
+            .from(visual, { y: 80, opacity: 0, duration: 1.2, ease: 'power2.out' }, 0.9);
+
+          VISUALS[visual.dataset.visual](tl, visual, 1.7);
+
+          tl.to(copy, { y: -90, opacity: 0, duration: 1.3, ease: 'power1.in' }, 8.7)
+            .to(visual, { y: -70, opacity: 0, duration: 1.3, ease: 'power1.in' }, 8.7)
+            .set({}, {}, 10);
+        });
+
+        /* ---- Integraciones ---- */
+        links.paths.forEach(p => { p.style.strokeDasharray = p._len; p.style.strokeDashoffset = p._len; });
+        let packetsOn = 0;
+        const ltl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: '.links', start: 'top top', end: 'bottom bottom', scrub: 0.7,
+            onUpdate: s => (packetsOn = gsap.utils.clamp(0, 1, (s.progress - 0.45) / 0.15)),
+          },
+        });
+        ltl.from('.links .kicker', { y: 18, opacity: 0, duration: 0.6 }, 0)
+          .from('.links .section-title .line > span', { yPercent: 115, duration: 1, stagger: 0.15, ease: 'power3.out' }, 0.1)
+          .from('.links__sub, .links__foot', { opacity: 0, y: 16, duration: 0.8 }, 0.6)
+          .from(links.hub, { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 1, ease: 'back.out(1.6)' }, 0.4)
+          .to(links.paths, { strokeDashoffset: 0, duration: 1.6, stagger: 0.12 }, 1)
+          .from(links.nodes, { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.12, ease: 'back.out(2)' }, 1.6)
+          .to('.links__sticky', { opacity: 0, y: -60, duration: 1, ease: 'power1.in' }, 5.2)
+          .set({}, {}, 6);
+
+        let linksVisible = false;
+        ScrollTrigger.create({ trigger: '.links', start: 'top bottom', end: 'bottom top', onToggle: s => (linksVisible = s.isActive) });
+        gsap.ticker.add(time => {
+          if (!linksVisible) return;
+          for (const pk of links.packets) {
+            let u = (time * pk.speed + pk.offset) % 1;
+            if (pk.reverse) u = 1 - u;
+            const pt = pk.path.getPointAtLength(u * pk.path._len);
+            pk.el.setAttribute('cx', pt.x.toFixed(1));
+            pk.el.setAttribute('cy', pt.y.toFixed(1));
+            const fade = Math.sin(Math.PI * ((time * pk.speed + pk.offset) % 1));
+            pk.el.setAttribute('opacity', (packetsOn * fade).toFixed(2));
+          }
+        });
+
+        /* ---- Marquesina ---- */
+        const mq = document.querySelector('.marquee__text');
+        gsap.to(mq, {
+          x: () => -(mq.scrollWidth - innerWidth + innerWidth * 0.08),
+          ease: 'none',
+          scrollTrigger: { trigger: '.marquee', start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+        });
+        gsap.from('.marquee__cap', { opacity: 0, y: 20, scrollTrigger: { trigger: '.marquee', start: 'top 40%', toggleActions: 'play none none reverse' } });
+
+        /* ---- Stack y contacto ---- */
+        const reveal = (targets, trigger, vars = {}) =>
+          gsap.from(targets, { yPercent: 115, duration: 1.2, stagger: 0.12, ease: 'expo.out', ...vars, scrollTrigger: { trigger, start: 'top 75%', toggleActions: 'play none none reverse' } });
+
+        reveal('.stack .section-title .line > span', '.stack');
+        gsap.from('.stack .kicker', { opacity: 0, y: 14, duration: 0.8, scrollTrigger: { trigger: '.stack', start: 'top 75%', toggleActions: 'play none none reverse' } });
+        gsap.from('.stack__cols > div', { opacity: 0, y: 40, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.stack__cols', start: 'top 92%', toggleActions: 'play none none reverse' } });
+
+        reveal('.contact__title .line > span', '.contact', { duration: 1.4 });
+        gsap.from('.contact .kicker, .contact__text, .contact__links li', { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 60%', toggleActions: 'play none none reverse' } });
+      }
+
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    }
+  </script>
+</body>
+</html>
